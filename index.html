@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Evan's portfolio of practical data products, maps, dashboards, automations, and lightweight agents."
+    />
+    <title>Evan | Data Products, Maps, and Automations</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Evan portfolio home">
+        <span class="brand-mark">E</span>
+        <span>Evan</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="https://github.com/evbarleyg">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Practical data products</p>
+          <h1 id="hero-title">Evan</h1>
+          <p class="tagline">Data products, maps, and automations for real-world decisions.</p>
+          <p class="intro">
+            I build practical tools that turn messy public data, schedules, maps, and decision
+            criteria into usable dashboards and workflows.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">View projects</a>
+            <a class="button secondary" href="https://github.com/evbarleyg">GitHub profile</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Portfolio themes: maps, pipelines, dashboards">
+          <div class="map-plane">
+            <span class="route route-a"></span>
+            <span class="route route-b"></span>
+            <span class="pin pin-a"></span>
+            <span class="pin pin-b"></span>
+            <span class="pin pin-c"></span>
+          </div>
+          <div class="signal-panel">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="metric-panel">
+            <strong>Public data</strong>
+            <span>Maps</span>
+            <span>Automation</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="eyebrow">Featured projects</p>
+          <h2 id="projects-title">Small tools with a clear job</h2>
+        </div>
+        <div id="project-grid" class="project-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="stack" class="section stack-section" aria-labelledby="stack-title">
+        <div class="section-heading">
+          <p class="eyebrow">Stack</p>
+          <h2 id="stack-title">Built for quick iteration and useful interfaces</h2>
+        </div>
+        <div class="stack-list">
+          <span>TypeScript</span>
+          <span>React</span>
+          <span>Vite</span>
+          <span>Python</span>
+          <span>FastAPI</span>
+          <span>SQLite</span>
+          <span>GitHub Actions</span>
+          <span>Cloudflare Workers</span>
+          <span>Leaflet</span>
+          <span>Recharts</span>
+          <span>Data pipelines</span>
+          <span>Dashboards</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>I build small, practical data products that combine public data, maps, automation, and decision support.</span>
+    </footer>
+
+    <script src="./script.js" type="module"></script>
+  </body>
+</html>

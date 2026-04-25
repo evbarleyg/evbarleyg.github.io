@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Seattle Pending Tracker",
+    "type": "Real estate decision dashboard",
+    "description": "Buyer-focused view of Seattle-area pending listings, nearby sales, price bands, and bid guidance.",
+    "stack": ["React", "TypeScript", "Leaflet", "charts", "GitHub Pages"],
+    "repoUrl": "https://github.com/evbarleyg/Seattle-pending-tracker",
+    "demoUrl": "https://evbarleyg.github.io/Seattle-pending-tracker/",
+    "demoStatus": "Live demo link included; verify current Pages deployment."
+  },
+  {
+    "name": "JobScout",
+    "type": "Job-search automation / agent dashboard",
+    "description": "Config-driven scouting over public ATS sources with scoring, notes, and dashboard views.",
+    "stack": ["Python", "SQLite", "FastAPI", "Docker", "Render"],
+    "repoUrl": "https://github.com/evbarleyg/job-scout-app",
+    "demoUrl": "https://evbarleyg.github.io/job-scout-app/",
+    "demoStatus": "Docs/demo status: needs verification."
+  },
+  {
+    "name": "Cabo Marlin Ops",
+    "type": "Trip operations dashboard",
+    "description": "Fishing trip operations view with scheduled data refreshes and location/weather-style planning context.",
+    "stack": ["React", "TypeScript", "GitHub Actions", "Leaflet", "Recharts"],
+    "repoUrl": "https://github.com/evbarleyg/cabo-marlin-ops",
+    "demoUrl": "https://evbarleyg.github.io/cabo-marlin-ops/",
+    "demoStatus": "Live demo link included; verify current Pages deployment."
+  },
+  {
+    "name": "Soccer Salaries / True Spend",
+    "type": "Sports finance dashboard",
+    "description": "Club spending model combining wage bill, amortization, and transfer-out revenue.",
+    "stack": ["Dashboard", "data modeling", "visualization"],
+    "repoUrl": "https://github.com/evbarleyg/Soccer-Salaries",
+    "demoUrl": "https://evbarleyg.github.io/Soccer-Salaries/",
+    "demoStatus": "Demo status: needs verification."
+  },
+  {
+    "name": "NYC Itinerary Map",
+    "type": "Travel planning map",
+    "description": "Interactive itinerary map with local persistence and upload/import flows.",
+    "stack": ["Vite", "Leaflet", "local-first UX"],
+    "repoUrl": "https://github.com/evbarleyg/nyc-itinerary-map",
+    "demoUrl": "https://evbarleyg.github.io/nyc-itinerary-map/",
+    "demoStatus": "Demo status: needs verification."
+  },
+  {
+    "name": "Columbia Ferry Departures",
+    "type": "Transit/AIS data visualization",
+    "description": "Focused ferry timing/departure tool using public or semi-public vessel/timing signals.",
+    "stack": ["public data", "maps", "dashboard"],
+    "repoUrl": "https://github.com/evbarleyg/columbia-ferry-departures",
+    "demoUrl": "https://evbarleyg.github.io/columbia-ferry-departures/",
+    "demoStatus": "Demo status: needs verification."
+  }
+]
