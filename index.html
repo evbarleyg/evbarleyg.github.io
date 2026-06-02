@@ -106,72 +106,56 @@
                 <stop offset="0%" stop-color="var(--accent)" />
                 <stop offset="100%" stop-color="var(--accent-2)" />
               </linearGradient>
-              <radialGradient id="sonar-grad" cx="50%" cy="100%" r="100%" gradientUnits="userSpaceOnUse"
-                fx="0" fy="0" fr="0">
-                <stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0" />
-              </radialGradient>
             </defs>
 
             <rect width="520" height="560" fill="url(#depth)" />
 
-            <g class="layer" data-depth="6">
-              <!-- contour topography -->
+            <g class="layer" data-depth="7">
+              <!-- bathymetry / depth contours (ambient) -->
               <g class="contours" fill="none" stroke="var(--chart-line)">
                 <path d="M60 150 C150 90 330 110 420 180 C470 220 470 300 400 330 C320 365 150 350 95 295 C55 255 25 200 60 150 Z" />
                 <path d="M95 175 C170 125 320 140 390 195 C430 228 428 290 372 314 C300 343 165 330 120 288 C88 257 65 210 95 175 Z" />
                 <path d="M135 200 C195 162 305 172 358 212 C390 236 388 282 342 300 C285 322 185 312 150 280 C124 256 110 226 135 200 Z" />
-                <path d="M180 228 C222 204 288 210 322 236 C344 254 342 280 312 292 C272 308 215 302 192 282 C172 266 162 244 180 228 Z" />
               </g>
             </g>
 
-            <!-- depth grid -->
-            <g class="chart-grid" stroke="var(--chart-grid)" stroke-width="0.75">
-              <line x1="0" y1="430" x2="520" y2="430" />
-              <line x1="0" y1="470" x2="520" y2="470" />
-              <line x1="0" y1="510" x2="520" y2="510" />
-              <line x1="120" y1="400" x2="120" y2="560" />
-              <line x1="260" y1="400" x2="260" y2="560" />
-              <line x1="400" y1="400" x2="400" y2="560" />
-            </g>
+            <!-- the map: graticule lines + route + waypoints share one projection
+                 and move together. Waypoints are at the real lon/lat of each project,
+                 projected equirectangular (north up, east right). -->
+            <g class="layer map-layer" data-depth="14">
+              <g class="grat-lines"></g>
 
-            <!-- sonar sweep -->
-            <g class="sonar" transform="translate(232 250)">
-              <path class="sonar-wedge" d="M0 0 L0 -168 A168 168 0 0 1 44 -162 Z" fill="url(#sonar-grad)" />
-              <line x1="0" y1="0" x2="0" y2="-168" />
-            </g>
+              <!-- coastal route AK -> SEA -> SF -> CABO, then the jump east to NYC -->
+              <path class="route-line" d="M84 83 L142 144 L141 222 L218 340 L439 199" stroke="url(#route-grad)" />
 
-            <g class="layer" data-depth="16">
-              <!-- plotted route between waypoints -->
-              <path class="route-line" d="M118 250 L232 196 L330 244 L300 300 L196 282" stroke="url(#route-grad)" />
-
-              <!-- waypoints -->
               <g class="waypoints">
-                <g class="wp" style="--wd: 1" transform="translate(118 250)">
-                  <circle r="6" /><circle class="ping" r="6" />
-                  <text x="12" y="4">SF · roost</text>
-                </g>
-                <g class="wp" style="--wd: 2" transform="translate(232 196)">
-                  <circle r="6" /><circle class="ping" r="6" />
-                  <text x="12" y="4">SEA · pending</text>
-                </g>
-                <g class="wp" style="--wd: 3" transform="translate(330 244)">
+                <g class="wp" style="--wd: 1" transform="translate(84 83)">
                   <circle r="6" /><circle class="ping" r="6" />
                   <text x="12" y="4">AK · ferry</text>
                 </g>
-                <g class="wp" style="--wd: 4" transform="translate(300 300)">
+                <g class="wp" style="--wd: 2" transform="translate(142 144)">
                   <circle r="6" /><circle class="ping" r="6" />
-                  <text x="12" y="4">NYC · map</text>
+                  <text x="12" y="4">SEA · pending</text>
                 </g>
-                <g class="wp" style="--wd: 5" transform="translate(196 282)">
+                <g class="wp" style="--wd: 3" transform="translate(141 222)">
                   <circle r="6" /><circle class="ping" r="6" />
-                  <text x="-10" y="4" text-anchor="end">CABO · ops</text>
+                  <text x="12" y="4">SF · roost</text>
+                </g>
+                <g class="wp" style="--wd: 4" transform="translate(218 340)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="12" y="4">CABO · ops</text>
+                </g>
+                <g class="wp" style="--wd: 5" transform="translate(439 199)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="-12" y="4" text-anchor="end">NYC · map</text>
                 </g>
               </g>
+
+              <g class="grat-labels"></g>
             </g>
 
             <!-- compass rose -->
-            <g class="compass" transform="translate(444 470)">
+            <g class="compass" transform="translate(452 472)">
               <circle class="compass-ring" r="34" />
               <circle class="compass-ring inner" r="24" />
               <g class="compass-needle">
@@ -181,11 +165,8 @@
               <text x="0" y="-38" text-anchor="middle">N</text>
             </g>
 
-            <!-- graticule frame: tick marks + coordinate labels -->
-            <g class="graticule">
-              <rect class="grat-frame" x="6" y="6" width="508" height="548" />
-              <g class="grat-ticks"></g>
-            </g>
+            <!-- graticule frame -->
+            <rect class="grat-frame" x="6" y="6" width="508" height="548" />
           </svg>
 
           <div class="chart-crosshair" aria-hidden="true"></div>

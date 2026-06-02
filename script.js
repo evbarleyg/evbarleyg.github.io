@@ -141,32 +141,43 @@ loadProjects();
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 
+/*
+ * Equirectangular projection (north up, east right) shared by the gridlines here
+ * and the hardcoded waypoint positions in index.html. Tweak only together.
+ *   x = X0 + (lon - LON0) * KX
+ *   y = Y0 + (LAT0 - lat) * KY
+ * Reference cities land at, e.g., SF(-122.42,37.77)->(141,222), NYC(-74,40.71)->(439,199).
+ */
+const PROJ = { X0: 64, Y0: 70, KX: 6.14, KY: 7.9, LON0: -135, LAT0: 57 };
+const projX = (lon) => PROJ.X0 + (lon - PROJ.LON0) * PROJ.KX;
+const projY = (lat) => PROJ.Y0 + (PROJ.LAT0 - lat) * PROJ.KY;
+
 function buildGraticule() {
-  const host = document.querySelector('.grat-ticks');
-  if (!host) return;
-  const mk = (tag, attrs, text) => {
+  const lines = document.querySelector('.grat-lines');
+  const labels = document.querySelector('.grat-labels');
+  if (!lines || !labels) return;
+  const mk = (host, tag, attrs, text) => {
     const el = document.createElementNS(SVGNS, tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
     if (text != null) el.textContent = text;
     host.appendChild(el);
   };
-  // longitude ticks along top + bottom
-  for (let x = 46; x <= 474; x += 32) {
-    const major = (x - 46) % 96 === 0;
-    mk('line', { x1: x, y1: 6, x2: x, y2: major ? 16 : 11 });
-    mk('line', { x1: x, y1: 554, x2: x, y2: major ? 544 : 549 });
+  const TOP = 12;
+  const BOT = 548;
+  const LEFT = 12;
+  const RIGHT = 508;
+  // meridians (lines of longitude)
+  for (const lon of [-130, -120, -110, -100, -90, -80]) {
+    const x = projX(lon);
+    mk(lines, 'line', { x1: x.toFixed(1), y1: TOP, x2: x.toFixed(1), y2: BOT });
+    mk(labels, 'text', { x: x.toFixed(1), y: 22, 'text-anchor': 'middle' }, `${Math.abs(lon)}°W`);
   }
-  // latitude ticks along left + right
-  for (let y = 46; y <= 514; y += 32) {
-    const major = (y - 46) % 96 === 0;
-    mk('line', { x1: 6, y1: y, x2: major ? 16 : 11, y2: y });
-    mk('line', { x1: 514, y1: y, x2: major ? 504 : 509, y2: y });
+  // parallels (lines of latitude)
+  for (const lat of [50, 40, 30]) {
+    const y = projY(lat);
+    mk(lines, 'line', { x1: LEFT, y1: y.toFixed(1), x2: RIGHT, y2: y.toFixed(1) });
+    mk(labels, 'text', { x: 15, y: (y - 4).toFixed(1), 'text-anchor': 'start' }, `${lat}°N`);
   }
-  // a few coordinate labels
-  mk('text', { x: 142, y: 26, 'text-anchor': 'middle' }, '122°W');
-  mk('text', { x: 334, y: 26, 'text-anchor': 'middle' }, '118°W');
-  mk('text', { x: 24, y: 144, 'text-anchor': 'start' }, '48°N');
-  mk('text', { x: 24, y: 336, 'text-anchor': 'start' }, '40°N');
 }
 buildGraticule();
 
