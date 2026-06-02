@@ -12,7 +12,7 @@ Lightweight GitHub Pages homepage for the `evbarleyg.github.io` user-site repo.
 ## Design
 
 Nautical-chart / field-survey aesthetic. Dark "night chart" theme by default with a "paper chart"
-light toggle (persisted in `localStorage`, respects `prefers-color-scheme`). Fonts: Fraunces (display),
+light toggle (persisted in `localStorage`, respects `prefers-color-scheme`). Fonts: Bodoni Moda (display),
 Archivo (body), IBM Plex Mono (labels). All motion is gated behind `prefers-reduced-motion`.
 
 ## Run Locally
