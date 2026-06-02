@@ -1,99 +1,251 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Evan's portfolio of practical data products, maps, dashboards, automations, and lightweight agents."
+      content="Evan builds practical data products, maps, dashboards, and automations that turn messy public data into real-world decisions."
     />
-    <title>Evan | Data Products, Maps, and Automations</title>
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:title" content="Evan — Data Products, Maps & Automations" />
+    <meta
+      property="og:description"
+      content="Small, practical tools that turn public data, maps, and decision criteria into usable dashboards and workflows."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://evbarleyg.github.io/" />
+    <title>Evan — Data Products, Maps & Automations</title>
+    <link rel="canonical" href="https://evbarleyg.github.io/" />
+    <script>
+      // Set theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var stored = localStorage.getItem('ebg-theme');
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
     <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Archivo:wght@400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Evan portfolio home">
-        <span class="brand-mark">E</span>
-        <span>Evan</span>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <aside class="depth-rail" aria-hidden="true">
+      <span class="depth-rail-line"><span class="depth-rail-fill" data-rail-fill></span></span>
+      <span class="depth-rail-label mono" data-rail-label>00</span>
+    </aside>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="Evan, portfolio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+            <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.7" />
+            <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+            <line x1="16" y1="0" x2="16" y2="32" stroke="currentColor" stroke-width="0.8" opacity="0.3" />
+            <line x1="0" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="0.8" opacity="0.3" />
+          </svg>
+        </span>
+        <span class="brand-text">Evan</span>
       </a>
       <nav aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
-        <a href="https://github.com/evbarleyg">GitHub</a>
+        <a href="#projects"><span class="nav-idx">01</span> Projects</a>
+        <a href="#stack"><span class="nav-idx">02</span> Stack</a>
+        <a href="https://github.com/evbarleyg"><span class="nav-idx">03</span> GitHub</a>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
+        <span class="theme-toggle-label" data-theme-label>Night chart</span>
+      </button>
     </header>
 
-    <main id="top">
+    <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Practical data products</p>
-          <h1 id="hero-title">Evan</h1>
-          <p class="tagline">Data products, maps, and automations for real-world decisions.</p>
-          <p class="intro">
-            I build practical tools that turn messy public data, schedules, maps, and decision
-            criteria into usable dashboards and workflows.
+          <p class="eyebrow"><span class="tick"></span> Practical data products · est. field notes</p>
+          <h1 id="hero-title"><span class="wipe">Evan</span></h1>
+          <p class="tagline">
+            <span class="reveal" style="--d: 2">Data products, maps, and</span>
+            <span class="reveal" style="--d: 3"><em>automations</em> for real decisions.</span>
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#projects">View projects</a>
+          <p class="intro reveal" style="--d: 4">
+            I build small, practical tools that turn messy public data, schedules, maps, and decision
+            criteria into dashboards and workflows people can actually use.
+          </p>
+          <div class="hero-actions reveal" style="--d: 5">
+            <a class="button primary" href="#projects">Survey the work →</a>
             <a class="button secondary" href="https://github.com/evbarleyg">GitHub profile</a>
           </div>
+          <dl class="hero-stats reveal" style="--d: 6">
+            <div><dt>Live projects</dt><dd data-count-live>—</dd></div>
+            <div><dt>Domains</dt><dd>Maps · Finance · Transit</dd></div>
+            <div><dt>Stack</dt><dd>TS · Python · Leaflet</dd></div>
+          </dl>
         </div>
-        <div class="hero-visual" aria-label="Portfolio themes: maps, pipelines, dashboards">
-          <div class="map-plane">
-            <span class="route route-a"></span>
-            <span class="route route-b"></span>
-            <span class="pin pin-a"></span>
-            <span class="pin pin-b"></span>
-            <span class="pin pin-c"></span>
-          </div>
-          <div class="signal-panel">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="metric-panel">
-            <strong>Public data</strong>
-            <span>Maps</span>
-            <span>Automation</span>
-          </div>
-        </div>
+
+        <figure class="chart" id="chart" aria-label="Cartographic chart plotting the portfolio's projects as waypoints">
+          <svg class="chart-svg" viewBox="0 0 520 560" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="depth" cx="40%" cy="32%" r="85%">
+                <stop offset="0%" stop-color="var(--chart-glow)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+              <linearGradient id="route-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-2)" />
+              </linearGradient>
+              <radialGradient id="sonar-grad" cx="50%" cy="100%" r="100%" gradientUnits="userSpaceOnUse"
+                fx="0" fy="0" fr="0">
+                <stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect width="520" height="560" fill="url(#depth)" />
+
+            <g class="layer" data-depth="6">
+              <!-- contour topography -->
+              <g class="contours" fill="none" stroke="var(--chart-line)">
+                <path d="M60 150 C150 90 330 110 420 180 C470 220 470 300 400 330 C320 365 150 350 95 295 C55 255 25 200 60 150 Z" />
+                <path d="M95 175 C170 125 320 140 390 195 C430 228 428 290 372 314 C300 343 165 330 120 288 C88 257 65 210 95 175 Z" />
+                <path d="M135 200 C195 162 305 172 358 212 C390 236 388 282 342 300 C285 322 185 312 150 280 C124 256 110 226 135 200 Z" />
+                <path d="M180 228 C222 204 288 210 322 236 C344 254 342 280 312 292 C272 308 215 302 192 282 C172 266 162 244 180 228 Z" />
+              </g>
+            </g>
+
+            <!-- depth grid -->
+            <g class="chart-grid" stroke="var(--chart-grid)" stroke-width="0.75">
+              <line x1="0" y1="430" x2="520" y2="430" />
+              <line x1="0" y1="470" x2="520" y2="470" />
+              <line x1="0" y1="510" x2="520" y2="510" />
+              <line x1="120" y1="400" x2="120" y2="560" />
+              <line x1="260" y1="400" x2="260" y2="560" />
+              <line x1="400" y1="400" x2="400" y2="560" />
+            </g>
+
+            <!-- sonar sweep -->
+            <g class="sonar" transform="translate(232 250)">
+              <path class="sonar-wedge" d="M0 0 L0 -168 A168 168 0 0 1 44 -162 Z" fill="url(#sonar-grad)" />
+              <line x1="0" y1="0" x2="0" y2="-168" />
+            </g>
+
+            <g class="layer" data-depth="16">
+              <!-- plotted route between waypoints -->
+              <path class="route-line" d="M118 250 L232 196 L330 244 L300 300 L196 282" stroke="url(#route-grad)" />
+
+              <!-- waypoints -->
+              <g class="waypoints">
+                <g class="wp" style="--wd: 1" transform="translate(118 250)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="12" y="4">SF · roost</text>
+                </g>
+                <g class="wp" style="--wd: 2" transform="translate(232 196)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="12" y="4">SEA · pending</text>
+                </g>
+                <g class="wp" style="--wd: 3" transform="translate(330 244)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="12" y="4">AK · ferry</text>
+                </g>
+                <g class="wp" style="--wd: 4" transform="translate(300 300)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="12" y="4">NYC · map</text>
+                </g>
+                <g class="wp" style="--wd: 5" transform="translate(196 282)">
+                  <circle r="6" /><circle class="ping" r="6" />
+                  <text x="-10" y="4" text-anchor="end">CABO · ops</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- compass rose -->
+            <g class="compass" transform="translate(444 470)">
+              <circle class="compass-ring" r="34" />
+              <circle class="compass-ring inner" r="24" />
+              <g class="compass-needle">
+                <path d="M0 -30 L7 0 L0 30 L-7 0 Z" />
+                <path class="north" d="M0 -30 L7 0 L0 0 Z" />
+              </g>
+              <text x="0" y="-38" text-anchor="middle">N</text>
+            </g>
+
+            <!-- graticule frame: tick marks + coordinate labels -->
+            <g class="graticule">
+              <rect class="grat-frame" x="6" y="6" width="508" height="548" />
+              <g class="grat-ticks"></g>
+            </g>
+          </svg>
+
+          <div class="chart-crosshair" aria-hidden="true"></div>
+
+          <figcaption class="chart-readout" aria-hidden="true">
+            <span class="readout-row"><span class="dot"></span>AIS feed · <span data-clock>live</span></span>
+            <span class="readout-row mono">lat 37.77 · lon −122.42</span>
+            <span class="readout-row mono">waypoints plotted: <span data-wp-count>5</span></span>
+          </figcaption>
+        </figure>
       </section>
 
       <section id="projects" class="section" aria-labelledby="projects-title">
         <div class="section-heading">
-          <p class="eyebrow">Featured projects</p>
-          <h2 id="projects-title">Small tools with a clear job</h2>
+          <p class="eyebrow"><span class="tick"></span> Field log</p>
+          <h2 id="projects-title">Small tools with a clear job.</h2>
+          <p class="section-sub">
+            Each one started as a real decision someone needed to make. Live demo where it exists,
+            source always.
+          </p>
         </div>
-        <div id="project-grid" class="project-grid" aria-live="polite"></div>
+        <div id="project-grid" class="project-grid" aria-live="polite" aria-busy="true"></div>
       </section>
 
       <section id="stack" class="section stack-section" aria-labelledby="stack-title">
         <div class="section-heading">
-          <p class="eyebrow">Stack</p>
-          <h2 id="stack-title">Built for quick iteration and useful interfaces</h2>
+          <p class="eyebrow"><span class="tick"></span> Instruments</p>
+          <h2 id="stack-title">Built for quick iteration and useful interfaces.</h2>
+          <p class="section-sub">
+            A deliberately small kit. Boring, dependable tools that ship and keep working.
+          </p>
         </div>
-        <div class="stack-list">
-          <span>TypeScript</span>
-          <span>React</span>
-          <span>Vite</span>
-          <span>Python</span>
-          <span>FastAPI</span>
-          <span>SQLite</span>
-          <span>GitHub Actions</span>
-          <span>Cloudflare Workers</span>
-          <span>Leaflet</span>
-          <span>Recharts</span>
-          <span>Data pipelines</span>
-          <span>Dashboards</span>
-        </div>
+        <ul class="stack-list">
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Vite</li>
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>SQLite</li>
+          <li>GitHub Actions</li>
+          <li>Cloudflare Workers</li>
+          <li>Leaflet</li>
+          <li>Recharts</li>
+          <li>Data pipelines</li>
+          <li>Dashboards</li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>I build small, practical data products that combine public data, maps, automation, and decision support.</span>
+      <div class="footer-grid">
+        <p class="footer-statement">
+          I build small, practical data products that combine public data, maps, automation, and
+          decision support.
+        </p>
+        <div class="footer-meta">
+          <a class="footer-link" href="https://github.com/evbarleyg">github.com/evbarleyg ↗</a>
+          <span class="mono footer-coord">last position · 37.77°N 122.42°W</span>
+        </div>
+      </div>
     </footer>
 
     <script src="./script.js" type="module"></script>

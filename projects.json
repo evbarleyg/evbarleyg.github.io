@@ -1,56 +1,92 @@
 [
   {
+    "name": "Roost",
+    "type": "Local-first rental scouting",
+    "category": "housing",
+    "coords": "37.77°N 122.42°W",
+    "description": "SF apartment-scouting tool. Pulls listings, scores them against your criteria, maps them, and keeps everything on your own machine.",
+    "stack": ["React", "FastAPI", "Leaflet", "TypeScript", "local-first"],
+    "repoUrl": "https://github.com/evbarleyg/roost",
+    "demoUrl": "https://roost-mu.vercel.app"
+  },
+  {
     "name": "Seattle Pending Tracker",
-    "type": "Real estate decision dashboard",
+    "type": "Real-estate decision dashboard",
+    "category": "housing",
+    "coords": "47.61°N 122.33°W",
     "description": "Buyer-focused view of Seattle-area pending listings, nearby sales, price bands, and bid guidance.",
     "stack": ["React", "TypeScript", "Leaflet", "charts", "GitHub Pages"],
     "repoUrl": "https://github.com/evbarleyg/Seattle-pending-tracker",
-    "demoUrl": "https://evbarleyg.github.io/Seattle-pending-tracker/",
-    "demoStatus": "Live demo link included; verify current Pages deployment."
-  },
-  {
-    "name": "JobScout",
-    "type": "Job-search automation / agent dashboard",
-    "description": "Config-driven scouting over public ATS sources with scoring, notes, and dashboard views.",
-    "stack": ["Python", "SQLite", "FastAPI", "Docker", "Render"],
-    "repoUrl": "https://github.com/evbarleyg/job-scout-app",
-    "demoUrl": "https://evbarleyg.github.io/job-scout-app/",
-    "demoStatus": "Docs/demo status: needs verification."
-  },
-  {
-    "name": "Cabo Marlin Ops",
-    "type": "Trip operations dashboard",
-    "description": "Fishing trip operations view with scheduled data refreshes and location/weather-style planning context.",
-    "stack": ["React", "TypeScript", "GitHub Actions", "Leaflet", "Recharts"],
-    "repoUrl": "https://github.com/evbarleyg/cabo-marlin-ops",
-    "demoUrl": "https://evbarleyg.github.io/cabo-marlin-ops/",
-    "demoStatus": "Live demo link included; verify current Pages deployment."
+    "demoUrl": "https://evbarleyg.github.io/Seattle-pending-tracker/"
   },
   {
     "name": "Soccer Salaries / True Spend",
-    "type": "Sports finance dashboard",
-    "description": "Club spending model combining wage bill, amortization, and transfer-out revenue.",
-    "stack": ["Dashboard", "data modeling", "visualization"],
+    "type": "Sports-finance dashboard",
+    "category": "finance",
+    "coords": "PL · 2024/25",
+    "description": "Premier League true-spend model combining wage bill, transfer amortization, and transfer-out revenue into one comparable number.",
+    "stack": ["data modeling", "visualization", "dashboard"],
     "repoUrl": "https://github.com/evbarleyg/Soccer-Salaries",
-    "demoUrl": "https://evbarleyg.github.io/Soccer-Salaries/",
-    "demoStatus": "Demo status: needs verification."
+    "demoUrl": "https://evbarleyg.github.io/Soccer-Salaries/"
+  },
+  {
+    "name": "Columbia Ferry Departures",
+    "type": "Transit / AIS visualization",
+    "category": "transit",
+    "coords": "55.36°N 131.69°W",
+    "description": "Interactive map and charts of AIS-derived Friday departure times for the ferry Columbia across summer 2025.",
+    "stack": ["public data", "AIS", "maps", "charts"],
+    "repoUrl": "https://github.com/evbarleyg/columbia-ferry-departures",
+    "demoUrl": "https://evbarleyg.github.io/columbia-ferry-departures/"
   },
   {
     "name": "NYC Itinerary Map",
     "type": "Travel planning map",
-    "description": "Interactive itinerary map with local persistence and upload/import flows.",
+    "category": "travel",
+    "coords": "40.71°N 74.01°W",
+    "description": "Interactive itinerary map with local persistence and upload/import flows for planning days on foot.",
     "stack": ["Vite", "Leaflet", "local-first UX"],
     "repoUrl": "https://github.com/evbarleyg/nyc-itinerary-map",
-    "demoUrl": "https://evbarleyg.github.io/nyc-itinerary-map/",
-    "demoStatus": "Demo status: needs verification."
+    "demoUrl": "https://evbarleyg.github.io/nyc-itinerary-map/"
   },
   {
-    "name": "Columbia Ferry Departures",
-    "type": "Transit/AIS data visualization",
-    "description": "Focused ferry timing/departure tool using public or semi-public vessel/timing signals.",
-    "stack": ["public data", "maps", "dashboard"],
-    "repoUrl": "https://github.com/evbarleyg/columbia-ferry-departures",
-    "demoUrl": "https://evbarleyg.github.io/columbia-ferry-departures/",
-    "demoStatus": "Demo status: needs verification."
+    "name": "Cabo Marlin Ops",
+    "type": "Trip operations dashboard",
+    "category": "travel",
+    "coords": "22.89°N 109.91°W",
+    "description": "Fishing-trip operations view with scheduled data refreshes and location and weather-style planning context.",
+    "stack": ["React", "TypeScript", "GitHub Actions", "Leaflet", "Recharts"],
+    "repoUrl": "https://github.com/evbarleyg/cabo-marlin-ops",
+    "demoUrl": "https://evbarleyg.github.io/cabo-marlin-ops/"
+  },
+  {
+    "name": "Parents Trip Companion",
+    "type": "Travel planning companion",
+    "category": "travel",
+    "coords": "itinerary · day-by-day",
+    "description": "A shared trip companion that keeps a day-by-day plan, places, and logistics in one simple, hand-off-able view.",
+    "stack": ["TypeScript", "Vite", "maps"],
+    "repoUrl": "https://github.com/evbarleyg/parents-trip-companion",
+    "demoUrl": "https://evbarleyg.github.io/parents-trip-companion/"
+  },
+  {
+    "name": "Live Cash Poker Playbook",
+    "type": "Decision-support reference",
+    "category": "strategy",
+    "coords": "ranges · spots",
+    "description": "A clean, fast reference for live cash decisions: ranges, common spots, and rules of thumb in one playbook.",
+    "stack": ["HTML", "decision tables", "GitHub Pages"],
+    "repoUrl": "https://github.com/evbarleyg/live-cash-poker-playbook",
+    "demoUrl": "https://evbarleyg.github.io/live-cash-poker-playbook/"
+  },
+  {
+    "name": "agent-kit",
+    "type": "Automation / agents toolkit",
+    "category": "agents",
+    "coords": "toolkit · wip",
+    "description": "Building blocks for lightweight, config-driven agents and automations. Work in progress; repo only.",
+    "stack": ["agents", "automation", "tooling"],
+    "repoUrl": "https://github.com/evbarleyg/agent-kit",
+    "demoUrl": null
   }
 ]

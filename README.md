@@ -5,9 +5,15 @@ Lightweight GitHub Pages homepage for the `evbarleyg.github.io` user-site repo.
 ## What It Shows
 
 - A concise portfolio positioning statement.
-- Six featured project cards loaded from `projects.json`.
-- GitHub repo and live demo links for each featured project.
+- Featured project cards loaded from `projects.json` (one per public project).
+- A `Source` link for every project and a `Live demo` link only when one exists.
 - A compact stack section focused on data products, maps, dashboards, automations, and lightweight agents.
+
+## Design
+
+Nautical-chart / field-survey aesthetic. Dark "night chart" theme by default with a "paper chart"
+light toggle (persisted in `localStorage`, respects `prefers-color-scheme`). Fonts: Fraunces (display),
+Archivo (body), IBM Plex Mono (labels). All motion is gated behind `prefers-reduced-motion`.
 
 ## Run Locally
 
@@ -39,4 +45,13 @@ This site includes the shared EBG favicon assets:
 
 ## Content Updates
 
-Edit `projects.json` to update project cards, links, stack tags, or demo status. Keep private contact details, local machine paths, personal travel details, private notes, and secret values out of this site.
+Edit `projects.json` to update project cards. Each entry supports:
+
+- `name`, `type`, `description` — card copy.
+- `category` — one of `housing`, `finance`, `transit`, `travel`, `strategy`, `agents`. Drives the accent color and the generated chart motif.
+- `coords` — the small monospace label in the card's top-right (a lat/long or any short tag).
+- `stack` — array of tag chips.
+- `repoUrl` — always shown as `Source`.
+- `demoUrl` — shown as `Live demo` when present; set to `null` for repo-only projects.
+
+Keep private contact details, local machine paths, personal travel details, private notes, and secret values out of this site.
